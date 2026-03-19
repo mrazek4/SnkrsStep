@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnkrsStep</title>
+    <link rel="stylesheet" href="SnkrsStep.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">SnkrsStep</div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Domů</a></li>
+                <li><a href="#products">Produkty</a></li>
+                <li><a href="#cart">Košík</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <select id="categorySelect" class="category-select">
+                    <option value="all">Všechny značky</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Jordan">Jordan</option>
+                    <option value="New Balance">New Balance</option>
+                </select>
+
+                <button class="cart-button" onclick="scrollToCart()">
+                    Košík (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>Vítej v SnkrsStep</h1>
+                <p>Moderní streetwear a sneakers na jednom místě.</p>
+                <a href="#products" class="hero-button">Zobrazit produkty</a>
+            </div>
+        </section>
+
+        <section class="categories container">
+            <h2>Kategorie</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterProducts('Nike')">Nike</div>
+                <div class="category-card" onclick="filterProducts('Adidas')">Adidas</div>
+                <div class="category-card" onclick="filterProducts('Jordan')">Jordan</div>
+                <div class="category-card" onclick="filterProducts('New Balance')">New Balance</div>
+            </div>
+        </section>
+
+        <section id="products" class="products-section container">
+            <div class="products-header">
+                <h2>Produkty</h2>
+                <button class="secondary-button" onclick="filterProducts('all')">Zobrazit vše</button>
+            </div>
+
+            <div id="productsContainer" class="products-grid"></div>
+        </section>
+
+        <section id="cart" class="cart-section container">
+            <div class="cart-header">
+                <h2>Košík</h2>
+
+                <div class="cart-actions">
+                    <button class="secondary-button" onclick="openCheckoutModal()">Objednat</button>
+                    <button class="secondary-button danger" onclick="clearCart()">Vymazat košík</button>
+                </div>
+            </div>
+
+            <div id="cartContainer" class="cart-container"></div>
+
+            <div class="cart-summary">
+                <h3>Celková cena: <span id="totalPrice">0</span> Kč</h3>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SnkrsStep. Všechna práva vyhrazena.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast">Přidáno do košíku</div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+
+            <div class="modal-header">
+                <h2>Dokončení objednávky</h2>
+                <p>Vyplňte své údaje pro odeslání objednávky.</p>
+            </div>
+
+            <form id="checkoutForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">Jméno</label>
+                        <input type="text" id="firstName" name="firstName">
+                        <small class="error-message" id="firstNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Příjmení</label>
+                        <input type="text" id="lastName" name="lastName">
+                        <small class="error-message" id="lastNameError"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email">
+                    <small class="error-message" id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefon</label>
+                    <input type="text" id="phone" name="phone">
+                    <small class="error-message" id="phoneError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="street">Ulice</label>
+                    <input type="text" id="street" name="street">
+                    <small class="error-message" id="streetError"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zip">PSČ</label>
+                        <input type="text" id="zip" name="zip">
+                        <small class="error-message" id="zipError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Město</label>
+                        <input type="text" id="city" name="city">
+                        <small class="error-message" id="cityError"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Země</label>
+                    <select id="country" name="country">
+                        <option value="">Vyberte zemi</option>
+                        <option value="Česká republika">Česká republika</option>
+                        <option value="Slovensko">Slovensko</option>
+                        <option value="Německo">Německo</option>
+                        <option value="Polsko">Polsko</option>
+                    </select>
+                    <small class="error-message" id="countryError"></small>
+                </div>
+
+                <button type="submit" class="submit-order-button">Odeslat objednávku</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="SnkrsStep.js"></script>
+</body>
+</html>
